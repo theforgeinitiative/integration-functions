@@ -2,17 +2,19 @@ from google.cloud import bigquery
 
 _ROLES_QUERY = """
 SELECT
-  c.Id                              AS contact_id,
+  c.id                              AS contact_id,
   r.barcode,
-  c.Google_group__c                 AS google_group_email,
-  c.Discord_ID__c                   AS discord_id,
+  c.google_group_c                  AS google_group_email,
+  c.discord_id_c                    AS discord_id,
   r.coach,
   r.certifier,
   r.keyholder,
   r.steward
 FROM `tfi-data.checkmein.roles` r
-LEFT JOIN `tfi-data.salesforce.Contact` c
-  ON c.TFI_Barcode_for_Button__c = r.barcode
+LEFT JOIN `tfi-data.salesforce.contact` c
+  ON c.tfi_barcode_for_button_c = r.barcode
+  AND c.is_deleted IS NOT TRUE
+  AND c._fivetran_deleted IS NOT TRUE
 ORDER BY r.barcode
 """
 
